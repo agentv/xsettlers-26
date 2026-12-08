@@ -110,10 +110,9 @@ so an organization that runs dry goes blind as well as idle.
 
 **Colonies multiply output by 1.5** (`COLONY_PRODUCTION_MULTIPLIER`). Every
 pod aboard a colony produces 1.5× its base rate; ships
-produce 1.0×. The multiplier applies to output only — costs and upkeep are
-identical to a ship's — and it applies to the sector draw as well as to what
-lands in storage, so a colony harvesting energy strips its sector 1.5× as
-fast. Because costs are fixed, the effect on the *margin* is much larger than
+produce 1.0×. The multiplier applies to what lands in storage only — costs,
+upkeep and the sector draw are identical to a ship's, so a colony harvesting
+energy depletes its sector no faster than a ship would. Because costs are fixed, the effect on the *margin* is much larger than
 1.5×: a 6-pod org netting +1 energy / +1 food / +2 goods a turn as a ship nets
 +7 / +6 / +4 as a colony, roughly tripling its score rate.
 
@@ -162,7 +161,7 @@ fast. Because costs are fixed, the effect on the *margin* is much larger than
 # Turn Structure
 
 * The game advances in **turns**. The current turn is stored in `game_state`.
-* A player **declares end of turn** when they have no further moves. Once all players have declared, the turn resolves (consensus acceleration).
+* A player **declares end of turn** when they have no further moves. Once all living (human) players have declared, the turn resolves (consensus acceleration). NPCs never declare and are never waited on.
 * Players may **rescind** their end-of-turn declaration before resolution.
 * End-of-turn engine actions, in order:
     * **NPC decisions** — every `is_npc=1` player's registered strategy (see `npc/strategies.py`) acts, via the same tool functions a human player would call, before anything else this turn resolves
@@ -252,7 +251,7 @@ Both take either a compass `bearing` or an explicit `offset_x/y/z`, and passing 
 
 ### Declare End of Turn (`declare_end_turn`)
 
-Signals that the player has no further moves this tick. Once all players have declared, the turn resolves via consensus acceleration.
+Signals that the player has no further moves this tick. Once all living (human) players have declared, the turn resolves via consensus acceleration; NPCs are not counted.
 
 ### Rescind End of Turn (`rescind_end_turn`)
 
